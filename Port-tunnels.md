@@ -4,7 +4,8 @@ software as if you were on site: Windows Remote Desktop Connection, your
 browser for the web interface of a router, a printer or a NAS, your SSH or
 VNC client.
 
-The port opens on 127.0.0.1 only: only this computer can use it, not the
+The port opens on a local address only (127.0.0.1, or a 127.x address of its
+own for Remote Desktop on Windows): only this computer can use it, not the
 other machines on your network.
 
 ## Open a tunnel
@@ -76,16 +77,20 @@ panel) reopens in one click, without going through the dialog again. If it is
 already open, the same tunnel is used.
 
 In the menu of a machine that has remembered tunnels, **Open a tunnel…**
-becomes the **Tunnels** submenu: the remembered tunnels, then **New
-tunnel…**.
+becomes the **Tunnels** submenu: the remembered tunnels, **New tunnel…**,
+then **Forget**.
 
-![Menu of FRONTDESK-01, Tunnels submenu: Windows Remote Desktop (RDP), then New tunnel…](images/en/tunnel-menu.png)
+![Menu of FRONTDESK-01, Tunnels submenu: Windows Remote Desktop (RDP), New tunnel…, then Forget](images/en/tunnel-menu.png)
 
 A machine whose Remote Desktop tunnel is remembered also gets an **RDP**
 button among its hover actions, and the **Windows Remote Desktop (RDP)**
 action in the [quick search](Quick-search-and-tabs).
 
 ![FRONTDESK-01 row on hover: the RDP button, numbered 1, after Desktop, Terminal and Files](images/en/tunnel-rdp-button.png)
+
+To forget a remembered tunnel without opening it: **Tunnels** › **Forget** ›
+the tunnel, in the machine's menu (even offline). The full star ★ in the
+panel does the same for an open tunnel.
 
 Remembered tunnels belong to each saved server.
 
@@ -98,6 +103,11 @@ screen when leaving RDP** (checked by default), Mesh Control gives it back to
 the screen, unlocked, a few seconds after RDP closes, like
 `tscon <session> /dest:console`. Nothing needs to be done on the machine. The
 panel's **Give screen back** button does it on demand.
+
+**Saved password.** Check **Remember me** in the Windows credentials window:
+later connections no longer ask for it. On Windows, each machine's RDP tunnel
+listens on a local address of its own (for example 127.89.209.240), always
+the same: each machine keeps its own credentials.
 
 **Remote Desktop turned off.** If the machine does not answer the RDP client,
 Mesh Control offers to enable Remote Desktop: connections allowed and service
